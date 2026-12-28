@@ -1,0 +1,84 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = """
+[┌─](#3A8A9A)\
+[▌](#00FFFF bg:#1B4149)\
+$os\
+[═](#00FFFF)\
+[▕](#00FFFF)\
+$directory\
+[▏](#00FFFF)\
+$git_branch\
+$git_status\
+$nodejs\
+$bun\
+$java\
+$python\
+$rust\
+$golang\
+[═](#3A8A9A)\
+[▕](#3A8A9A)\
+[ ██](#00FFFF bg:#1B4149)\
+[▓▒](#7DE3FF bg:#1B4149)\
+[││](#3A8A9A bg:#1B4149)\
+[ · ](#3A8A9A bg:#1B4149)\
+$time\
+[▏](#3A8A9A)\
+\n[└─](#3A8A9A)$character"""
+
+[os]
+disabled = false
+style = "bg:#1B4149 fg:#CFF6FF bold"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Macos = "\uF179"
+Linux = "\uF31A"
+Windows = "\uF17A"
+
+[directory]
+style = "bg:#1B4149 fg:#FFFFFF bold"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = "\uF418"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $branch ](bg:#215059 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[git_status]
+format = "[▕](#FF3020)[ $all_status$ahead_behind ](bg:#215059 fg:#FF3020 bold)[▏](#FF3020)"
+
+[nodejs]
+symbol = "\uE718"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $version ](bg:#1B4149 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[bun]
+symbol = "\uE76F"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $version ](bg:#1B4149 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[java]
+symbol = "\uE738"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $version ](bg:#1B4149 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[python]
+symbol = "\uE235"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $version ](bg:#1B4149 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[rust]
+symbol = "\uE7A8"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $version ](bg:#1B4149 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[golang]
+symbol = "\uE627"
+format = "[═](#3A8A9A)[▕](#3A8A9A)[ $symbol $version ](bg:#1B4149 fg:#7DE3FF)[▏](#3A8A9A)"
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#1B4149 fg:#CFF6FF"
+format = "[$time ]($style)"
+
+[character]
+success_symbol = "[●](#00FFFF)[▸](bold #FFFFFF)"
+error_symbol = "[●](#FF3020)[▸](bold #FF3020)"
