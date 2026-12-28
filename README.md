@@ -2,42 +2,67 @@
 
 Severance / Lumon Industries (Macrodata Refinement) prompt themes for [Starship](https://starship.rs).
 
-Works in any terminal running Starship (Ghostty, cmux, Kitty, WezTerm, Alacritty, iTerm2) across macOS, Linux, and Windows.
+Works in any terminal running Starship (Ghostty, cmux, Kitty, WezTerm, Alacritty, iTerm2, Windows Terminal) across macOS, Linux, and Windows.
 
-## Variants
+## Previews
 
-| Variant | File | Aesthetic |
-| :--- | :--- | :--- |
-| **`lumon`** *(default)* | [`themes/lumon.toml`](themes/lumon.toml) | Screen-accurate MDR CRT chrome (`┌─` `└─` `═` `▕` `▏`), header progress ticks (`██▓▒││`), electric cyan `#00FFFF`, and LinkLamp (`●`) that turns `#FF3020` on errors or dirty Git trees. |
-| **`lumon-soft`** | [`themes/lumon-soft.toml`](themes/lumon-soft.toml) | Muted institutional navy & slate panels (`#16242d`, `#1b2d40`, `#243d54`, `#4d86b0`, `#6fb8e3`) for lower-contrast daily use. |
+### `lumon` (MDR CRT — default)
+
+<img src="assets/lumon.png" alt="Lumon MDR Starship prompt" width="460" />
+
+Screen-accurate MDR CRT chrome (`┌─` `└─` `═` `▕` `▏`), header progress ticks (`██▓▒││`), electric cyan `#00FFFF`, and a LinkLamp (`●`) that turns `#FF3020` on command errors or dirty Git trees.
+
+### `lumon-soft`
+
+<img src="assets/lumon-soft.png" alt="Lumon Soft Starship prompt" width="400" />
+
+Muted institutional navy and slate panels (`#16242d`, `#1b2d40`, `#243d54`, `#4d86b0`, `#6fb8e3`) for lower-contrast daily use.
 
 ## Prerequisites
 
-1. [Starship](https://starship.rs/guide/#%F0%9F%9A%80-installation) installed and initialized in your shell (`eval "$(starship init zsh)"`).
-2. A [Nerd Font](https://www.nerdfonts.com/) (such as **OpenMono Nerd** or **JetBrainsMono Nerd Font**) set in your terminal emulator.
+1. [Starship](https://starship.rs/guide/#%F0%9F%9A%80-installation) installed and initialized in your shell.
+2. A [Nerd Font](https://www.nerdfonts.com/) (such as **OpenMono Nerd** or **JetBrainsMono Nerd Font**) selected in your terminal emulator.
 
 ## Quick Install
 
-Install the default **Lumon MDR** theme (backs up any existing `~/.config/starship.toml` to `~/.config/starship.toml.bak`):
+Backs up any existing `~/.config/starship.toml` to `~/.config/starship.toml.bak` before writing.
+
+### macOS & Linux (and Windows WSL / Git Bash)
+
+Default (`lumon`):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/zane-castrence/lumon-starship/main/install.sh | sh
 ```
 
-Install the **Lumon Soft** variant:
+Soft variant (`lumon-soft`):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/zane-castrence/lumon-starship/main/install.sh | sh -s -- soft
 ```
 
+### Windows (PowerShell)
+
+Default (`lumon`):
+
+```powershell
+irm https://raw.githubusercontent.com/zane-castrence/lumon-starship/main/install.ps1 | iex
+```
+
+Soft variant (`lumon-soft`):
+
+```powershell
+$env:LUMON_VARIANT="soft"; irm https://raw.githubusercontent.com/zane-castrence/lumon-starship/main/install.ps1 | iex
+```
+
 ## Manual Install
+
+Download [`themes/lumon.toml`](themes/lumon.toml) or [`themes/lumon-soft.toml`](themes/lumon-soft.toml) to `~/.config/starship.toml`:
 
 ```sh
 mkdir -p ~/.config
 curl -fsSL https://raw.githubusercontent.com/zane-castrence/lumon-starship/main/themes/lumon.toml -o ~/.config/starship.toml
 ```
-
-Replace `lumon.toml` with `lumon-soft.toml` for the soft variant.
 
 ## Palette
 
